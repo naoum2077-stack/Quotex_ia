@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSeek Trader AI - Professional Trading System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="cyber-header">
+            <div class="logo">
+                <h1>DEEPSEEK TRADER AI</h1>
+                <p>Professional Forex Analysis & Prediction System</p>
+            </div>
+            <div class="api-status">
+                <span id="apiStatus">Connecting to Twelve Data API...</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Currency Pair Selection -->
+            <section class="selection-panel">
+                <div class="panel-header">
+                    <h2>Currency Pair Selection</h2>
+                </div>
+                <div class="pair-selector">
+                    <select id="currencyPair">
+                        <option value="">Select Currency Pair</option>
+                        <optgroup label="Currencies">
+                            <option value="USD/BRL">USD/BRL (OTC)</option>
+                            <option value="USD/BDT">USD/BDT (OTC)</option>
+                            <option value="USD/EGP">USD/EGP (OTC)</option>
+                            <option value="USD/PKR">USD/PKR (OTC)</option>
+                            <option value="USD/MXN">USD/MXN (OTC)</option>
+                            <option value="USD/INR">USD/INR (OTC)</option>
+                            <option value="USD/TRY">USD/TRY (OTC)</option>
+                            <option value="USD/DZD">USD/DZD (OTC)</option>
+                            <option value="USD/IDR">USD/IDR (OTC)</option>
+                            <option value="USD/COP">USD/COP (OTC)</option>
+                            <option value="USD/PHP">USD/PHP (OTC)</option>
+                            <option value="USD/ZAR">USD/ZAR (OTC)</option>
+                            <option value="NZD/JPY">NZD/JPY (OTC)</option>
+                            <option value="EUR/NZD">EUR/NZD (OTC)</option>
+                            <option value="USD/NGN">USD/NGN (OTC)</option>
+                            <option value="CAD/CHF">CAD/CHF (OTC)</option>
+                            <option value="EUR/SGD">EUR/SGD (OTC)</option>
+                            <option value="NZD/USD">NZD/USD (OTC)</option>
+                            <option value="NZD/CAD">NZD/CAD (OTC)</option>
+                        </optgroup>
+                        <optgroup label="Cryptocurrencies">
+                            <option value="BTC/USD">Bitcoin OTC</option>
+                            <option value="ADA/USD">Cardano OTC</option>
+                            <option value="AVAX/USD">Avalanche OTC</option>
+                            <option value="SOL/USD">Solana OTC</option>
+                            <option value="DOT/USD">Polkadot OTC</option>
+                            <option value="DOGE/USD">Dogecoin OTC</option>
+                            <option value="BNB/USD">BNB (Binance Coin) OTC</option>
+                            <option value="TON/USD">Toncoin OTC</option>
+                            <option value="LINK/USD">Chainlink OTC</option>
+                            <option value="TRX/USD">TRON OTC</option>
+                            <option value="POCKET/OPTION">Pocket Option</option>
+                            <option value="LTC/USD">Litecoin OTC</option>
+                        </optgroup>
+                        <optgroup label="Stocks">
+                            <option value="AAPL">Apple OTC</option>
+                            <option value="MCD">McDonald's OTC</option>
+                            <option value="META">Facebook (Meta) OTC</option>
+                            <option value="TSLA">Tesla OTC</option>
+                            <option value="BA">Boeing Company OTC</option>
+                            <option value="AXP">American Express OTC</option>
+                            <option value="AMZN">Amazon OTC</option>
+                            <option value="C">Citigroup Inc OTC</option>
+                            <option value="FDX">FedEx OTC</option>
+                            <option value="V">VISA OTC</option>
+                            <option value="CSCO">Cisco OTC</option>
+                            <option value="XOM">ExxonMobil OTC</option>
+                            <option value="BABA">Alibaba OTC</option>
+                            <option value="NFLX">Netflix OTC</option>
+                            <option value="PFE">Pfizer Inc OTC</option>
+                            <option value="JNJ">Johnson & Johnson OTC</option>
+                            <option value="AMD">Advanced Micro Devices (AMD) OTC</option>
+                            <option value="PLTR">Palantir Technologies OTC</option>
+                            <option value="MARA">Marathon Digital Holdings OTC</option>
+                            <option value="GME">GameStop Corp OTC</option>
+                        </optgroup>
+                        <optgroup label="Commodities">
+                            <option value="XAU/USD">Gold OTC</option>
+                            <option value="BCO/USD">Brent Oil OTC</option>
+                            <option value="WTI/USD">WTI Crude Oil OTC</option>
+                            <option value="XAG/USD">Silver OTC</option>
+                            <option value="XNG/USD">Natural Gas OTC</option>
+                            <option value="XPT/USD">Platinum spot OTC</option>
+                            <option value="XPD/USD">Palladium spot OTC</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="timeframe-selector">
+                    <h3>Time Frames</h3>
+                    <div class="timeframe-buttons">
+                        <button class="time-btn" data-timeframe="5M">5 Min</button>
+                    </div>
+                    <!-- Hidden timeframes -->
+                    <div class="timeframe-buttons" style="display: none;">
+                        <button class="time-btn" data-timeframe="1M">1 Min</button>
+                        <button class="time-btn" data-timeframe="15M">15 Min</button>
+                        <button class="time-btn" data-timeframe="30M">30 Min</button>
+                        <button class="time-btn" data-timeframe="45M">45 Min</button>
+                        <button class="time-btn" data-timeframe="1H">1 Hour</button>
+                    </div>
+                    <div class="start-analysis-container">
+                        <button id="startAnalysis">Start Analysis</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chart Area -->
+            <section class="chart-section">
+                <div class="panel-header">
+                    <h2>Price Analysis & Predictions</h2>
+                    <div class="last-updated">Last Updated: <span id="lastUpdated">--:--:--</span></div>
+                </div>
+                <div class="prediction-box">
+                    <h3>AI Trading Prediction</h3>
+                    <div id="aiPrediction" class="prediction-content">
+                        <p>Please select a currency pair and click "Start Analysis"</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Technical Analysis -->
+            <section class="analysis-section">
+                <div class="panel-header">
+                    <h2>Technical Analysis</h2>
+                </div>
+                <div class="indicators-grid">
+                    <div class="indicator-card">
+                        <h4>Exponential Moving Average (EMA)</h4>
+                        <div id="emaValues" class="indicator-values">-- / --</div>
+                        <div id="emaSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>Relative Strength Index (RSI)</h4>
+                        <div id="rsiValue" class="indicator-values">--</div>
+                        <div id="rsiSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>Stochastic Oscillator</h4>
+                        <div id="stochValue" class="indicator-values">-- / --</div>
+                        <div id="stochSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>Average True Range (ATR)</h4>
+                        <div id="atrValue" class="indicator-values">--</div>
+                        <div id="atrSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>Average Directional Index (ADX)</h4>
+                        <div id="adxValue" class="indicator-values">--</div>
+                        <div id="adxSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>Moving Average Convergence Divergence (MACD)</h4>
+                        <div id="macdValue" class="indicator-values">-- / --</div>
+                        <div id="macdSignal" class="signal">-</div>
+                    </div>
+                    <div class="indicator-card">
+                        <h4>Supply & Demand Zones</h4>
+                        <div id="supplyDemand" class="indicator-values">-- / --</div>
+                        <div id="sdSignal" class="signal">-</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Liquidity Points -->
+            <section class="liquidity-section">
+                <div class="panel-header">
+                    <h2>Key Liquidity Points</h2>
+                </div>
+                <div class="liquidity-points">
+                    <ul id="liquidityList">
+                        <li>No liquidity points available</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Candlestick Patterns -->
+            <section class="patterns-section">
+                <div class="panel-header">
+                    <h2>Candlestick Pattern Analysis</h2>
+                </div>
+                <div class="patterns-container">
+                    <div id="candlePatterns" class="patterns-list">
+                        <p>No candlestick patterns detected</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer with API Settings -->
+        <footer class="cyber-footer">
+            <div class="api-settings">
+                <label for="apiKey">Twelve Data API Key:</label>
+                <input type="password" id="apiKey" placeholder="Enter your API key here">
+                <button id="saveApiKey">Save Key</button>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 DeepSeek Trader AI - All Rights Reserved</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
